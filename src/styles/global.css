@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #faf6ee;
+  --color-cream-dark: #f1e9da;
+  --color-olive: #5c6b3c;
+  --color-olive-dark: #44512c;
+  --color-olive-light: #8a9a62;
+  --color-terracotta: #c45c26;
+  --color-terracotta-dark: #a04a1c;
+  --color-terracotta-light: #e08a5c;
+  --color-mediterranean: #2e6f8e;
+  --color-mediterranean-dark: #1f5269;
+  --color-mediterranean-light: #6fa8c4;
+  --color-sun: #e8b84b;
+  --color-sun-light: #f5d98a;
+  --color-warmgray: #6b6357;
+  --color-warmgray-light: #9c9487;
+  --color-ink: #2e2a24;
+
+  --font-display: 'Lora', 'Georgia', serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(46, 42, 36, 0.06), 0 4px 16px rgba(46, 42, 36, 0.08);
+  --shadow-card-hover: 0 2px 4px rgba(46, 42, 36, 0.08), 0 8px 24px rgba(46, 42, 36, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: var(--color-sun-light);
+  color: var(--color-ink);
+}
+
+/* Leaflet inside cream theme */
+.leaflet-container {
+  font-family: var(--font-body);
+  background: var(--color-cream-dark);
+  border-radius: 0.75rem;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-card-hover);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.leaflet-popup-content {
+  margin: 0.85rem 1rem;
+  font-family: var(--font-body);
+  min-width: 200px;
+}
+
+.leaflet-popup-tip {
+  background: var(--color-cream);
+}
+
+.leaflet-bar a {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border-bottom-color: var(--color-cream-dark);
+}
+
+.leaflet-bar a:hover {
+  background: var(--color-cream-dark);
+}
+
+/* focus visibility for accessibility */
+:focus-visible {
+  outline: 3px solid var(--color-mediterranean);
+  outline-offset: 2px;
+}
+
+/* subtle paper texture */
+.paper-texture {
+  background-image: radial-gradient(rgba(46, 42, 36, 0.03) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* arabesque divider */
+.divider-arabesque {
+  height: 14px;
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: auto 14px;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

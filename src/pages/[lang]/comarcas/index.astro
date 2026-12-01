@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { t } from '../../../i18n/ui';
+import { comarcas } from '../../../data/comarcas';
+import { municipios } from '../../../data/municipios';
+import { refranes } from '../../../data/refranes';
+import type { Lang } from '../../../data/types';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'ca' } }, { params: { lang: 'es' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const base = import.meta.env.BASE_URL;
+
+const grouped = (['castello', 'valencia', 'alacant'] as const).map((p) => ({
+  slug: p,
+  name: p === 'castello' ? (lang === 'ca' ? 'Castelló' : 'Castellón') : p === 'valencia' ? 'València' : lang === 'ca' ? 'Alacant' : 'Alicante',
+  items: comarcas
+    .filter((c) => c.province === p)
+    .map((c) => {
+      const munis = municipios.filter((m) => m.comarca === c.slug);
+      const count = refranes.filter((r) => r.municipis.some((s) => munis.find((m) => m.slug === s))).length;
+      return { ...c, munis, count };
+    }),
+}));
+
+const sceneColors: Record<string, string> = {
+  mountain: 'from-mediterranean/25 to-olive/20',
+  orchard: 'from-olive/30 to-sun/25',
+  coast: 'from-mediterranean/35 to-mediterranean-light/30',
+  town: 'from-terracotta/25 to-sun/20',
+  plain: 'from-sun/30 to-olive-light/25',
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('comarcas_title', lang)}
+  description={t('comarcas_desc', lang)}
+  path="/comarcas"
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 sm:pt-12">
+    <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink">{t('comarcas_title', lang)}</h1>
+    <p class="text-warmgray mt-2 max-w-2xl">{t('comarcas_desc', lang)}</p>
+
+    {
+      grouped.map((prov) => (
+        <div class="mt-10">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
+            <span
+              class:list={[
+                'inline-block w-3 h-3 rounded-full',
+                prov.slug === 'castello' && 'bg-olive',
+                prov.slug === 'valencia' && 'bg-terracotta',
+                prov.slug === 'alacant' && 'bg-mediterranean',
+              ]}
+            />
+            {prov.name}
+          </h2>
+          <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {prov.items.map((c) => (
+              <a
+                href={`${base}/${lang}/comarcas/${c.slug}`}
+                class="group overflow-hidden rounded-2xl border border-warmgray/15 bg-cream shadow-card hover:shadow-card-hover transition-all"
+              >
+                <div class:list={['h-24 bg-gradient-to-br relative', sceneColors[c.scene] || sceneColors.plain]}>
+                  <div class="absolute inset-0 flex items-end justify-end p-3 opacity-40">
+                    <svg viewBox="0 0 120 48" class="w-28 h-12" aria-hidden="true">
+                      {c.scene === 'mountain' && (
+                        <path d="M0 48 L30 12 L55 36 L80 8 L120 48 Z" fill="#2e6f8e" opacity="0.5" />
+                      )}
+                      {c.scene === 'coast' && (
+                        <>
+                          <path d="M0 30 Q30 20 60 30 T120 30 V48 H0 Z" fill="#2e6f8e" opacity="0.55" />
+                          <circle cx="90" cy="16" r="10" fill="#e8b84b" opacity="0.7" />
+                        </>
+                      )}
+                      {(c.scene === 'orchard' || c.scene === 'plain') && (
+                        <>
+                          <path d="M0 40 Q40 28 80 40 T160 40 V48 H0 Z" fill="#5c6b3c" opacity="0.5" />
+                          <circle cx="30" cy="30" r="8" fill="#44512c" opacity="0.6" />
+                          <circle cx="70" cy="32" r="7" fill="#44512c" opacity="0.6" />
+                        </>
+                      )}
+                      {c.scene === 'town' && (
+                        <>
+                          <rect x="20" y="22" width="18" height="18" fill="#c45c26" opacity="0.55" />
+                          <rect x="44" y="16" width="14" height="24" fill="#a04a1c" opacity="0.55" />
+                          <rect x="66" y="26" width="20" height="14" fill="#c45c26" opacity="0.45" />
+                        </>
+                      )}
+                    </svg>
+                  </div>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-display font-bold text-ink group-hover:text-terracotta transition-colors">
+                      {c.name}
+                    </h3>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-cream-dark text-warmgray shrink-0">
+                      {c.count}
+                    </span>
+                  </div>
+                  <p class="text-xs text-warmgray mt-1.5 leading-relaxed line-clamp-2">{c.description[lang]}</p>
+                  <p class="mt-2.5 text-xs text-warmgray-light">
+                    {c.munis.length} {t('towns', lang)}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>

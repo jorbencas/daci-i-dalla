@@ -1,0 +1,136 @@
+---
+import { t } from '../i18n/ui';
+import type { Lang } from '../data/types';
+
+interface Props {
+  lang: Lang;
+  path?: string;
+}
+
+const { lang, path = '' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const otherLang: Lang = lang === 'ca' ? 'es' : 'ca';
+
+const links = [
+  { href: `${base}/${lang}/`, label: t('menu_home', lang), match: path === '' },
+  { href: `${base}/${lang}/mapa`, label: t('menu_map', lang), match: path.startsWith('/mapa') },
+  { href: `${base}/${lang}/refranes`, label: t('menu_refranes', lang), match: path.startsWith('/refranes') },
+  { href: `${base}/${lang}/comarcas`, label: t('menu_comarcas', lang), match: path.startsWith('/comarcas') },
+  { href: `${base}/${lang}/participa`, label: t('menu_participa', lang), match: path.startsWith('/participa') },
+  { href: `${base}/${lang}/sobre`, label: t('menu_about', lang), match: path.startsWith('/sobre') },
+];
+
+// preserve current page on language switch
+const switchHref = `${base}/${otherLang}${path || '/'}`;
+---
+
+<header class="sticky top-0 z-40 backdrop-blur bg-cream/92 border-b border-warmgray/15">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex items-center justify-between gap-3 h-16">
+      <a
+        href={`${base}/${lang}/`}
+        class="flex items-center gap-2.5 shrink-0 group"
+        aria-label={t('siteName', lang)}
+      >
+        <span
+          class="grid place-items-center w-9 h-9 rounded-full bg-terracotta text-cream font-display font-bold text-sm group-hover:bg-terracotta-dark transition-colors"
+          aria-hidden="true"
+        >
+          D'A
+        </span>
+        <span class="leading-tight">
+          <span class="block font-display font-bold text-[15px] sm:text-base tracking-tight text-ink">
+            {t('siteName', lang)}
+          </span>
+          <span class="block text-[11px] text-warmgray hidden sm:block">{t('tagline', lang)}</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Principal">
+        {
+          links.map((l) => (
+            <a
+              href={l.href}
+              class:list={[
+                'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                l.match
+                  ? 'bg-olive/12 text-olive-dark'
+                  : 'text-warmgray hover:text-ink hover:bg-cream-dark',
+              ]}
+              aria-current={l.match ? 'page' : undefined}
+            >
+              {l.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a
+          href={`${base}/${lang}/refranes#cerca`}
+          class="hidden sm:grid place-items-center w-9 h-9 rounded-full hover:bg-cream-dark text-warmgray hover:text-ink transition-colors"
+          aria-label={t('search_label', lang)}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"
+            ><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg
+          >
+        </a>
+        <a
+          href={switchHref}
+          class="px-3 py-1.5 rounded-full border border-olive/30 text-xs font-semibold text-olive-dark hover:bg-olive/10 transition-colors"
+          hreflang={otherLang}
+          data-lang-switch
+        >
+          {t('lang_switch', lang)}
+        </a>
+        <button
+          type="button"
+          class="lg:hidden grid place-items-center w-9 h-9 rounded-full hover:bg-cream-dark"
+          aria-label={t('open_menu', lang)}
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-menu-toggle
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"
+            ><path d="M4 7h16M4 12h16M4 17h16"></path></svg
+          >
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-warmgray/15 bg-cream">
+    <nav class="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-1" aria-label="Mòbil">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class:list={[
+              'px-3 py-3 rounded-lg text-base font-medium',
+              l.match ? 'bg-olive/12 text-olive-dark' : 'text-warmgray hover:bg-cream-dark hover:text-ink',
+            ]}
+            aria-current={l.match ? 'page' : undefined}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+      <a
+        href={`${base}/${lang}/refranes#cerca`}
+        class="px-3 py-3 rounded-lg text-base font-medium text-warmgray hover:bg-cream-dark hover:text-ink"
+      >
+        {t('search_label', lang)}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector('[data-menu-toggle]');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? (btn as HTMLElement).dataset.closeLabel || 'Close' : 'Menu');
+  });
+</script>

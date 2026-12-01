@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProverbCard from '../../../components/ProverbCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { t } from '../../../i18n/ui';
+import { comarcas, getComarca } from '../../../data/comarcas';
+import { municipios, municipiosByComarca } from '../../../data/municipios';
+import { refranes, refranesByMunicipio } from '../../../data/refranes';
+import type { Lang } from '../../../data/types';
+
+export function getStaticPaths() {
+  const paths: { params: { lang: Lang; slug: string } }[] = [];
+  for (const lang of ['ca', 'es'] as Lang[]) {
+    for (const c of comarcas) paths.push({ params: { lang, slug: c.slug } });
+  }
+  return paths;
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const comarca = getComarca(slug);
+if (!comarca) return Astro.redirect('/404');
+const base = import.meta.env.BASE_URL;
+const munis = municipiosByComarca(slug);
+const muniSlugs = munis.map((m) => m.slug);
+const list = refranes.filter((r) => r.municipis.some((s) => muniSlugs.includes(s)));
+const provinceName =
+  comarca.province === 'castello' ? (lang === 'ca' ? 'Castelló' : 'Castellón') : comarca.province === 'valencia' ? 'València' : lang === 'ca' ? 'Alacant' : 'Alicante';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${comarca.name} · ${t('comarca', lang)}`}
+  description={comarca.description[lang]}
+  path={`/comarcas/${slug}`}
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 sm:pt-12">
+    <nav class="flex items-center gap-2 text-sm text-warmgray" aria-label="breadcrumb">
+      <a href={`${base}/${lang}/comarcas`} class="hover:text-terracotta">{t('comarcas_title', lang)}</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">{comarca.name}</span>
+    </nav>
+
+    <header class="mt-5">
+      <p class="text-terracotta text-sm font-semibold">{provinceName}</p>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ink mt-1">{comarca.name}</h1>
+      <p class="text-warmgray mt-3 max-w-2xl">{comarca.description[lang]}</p>
+      <div class="mt-4 flex gap-4 text-sm text-warmgray">
+        <span class="inline-flex items-center gap-1.5">
+          <Icon name="pin" size={15} class="text-terracotta" />
+          {munis.length} {t('towns', lang)}
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <Icon name="quote" size={15} class="text-terracotta" />
+          {list.length} {t('count_refranes', lang)}
+        </span>
+      </div>
+    </header>
+
+    {
+      munis.length > 0 && (
+        <div class="mt-8">
+          <h2 class="font-display text-xl font-bold text-ink mb-3">{t('municipalities', lang)}</h2>
+          <div class="flex flex-wrap gap-2">
+            {munis.map((m) => (
+              <a
+                href={`${base}/${lang}/municipios/${m.slug}`}
+                class="inline-flex items-center gap-1.5 text-sm px-3.5 py-2 rounded-full bg-cream border border-warmgray/20 hover:border-terracotta hover:text-terracotta text-ink transition-colors"
+              >
+                <Icon name="pin" size={14} class="text-terracotta" />
+                {m.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <div class="mt-10">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-ink mb-4">{t('expressions_here', lang)}</h2>
+      {
+        list.length > 0 ? (
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {list.map((r) => (
+              <ProverbCard refran={r} lang={lang} showOrigin={false} />
+            ))}
+          </div>
+        ) : (
+          <div class="text-center py-12 bg-cream border border-warmgray/15 rounded-2xl">
+            <p class="text-warmgray">{t('no_expressions', lang)}</p>
+            <p class="text-sm text-warmgray-light mt-1">{t('no_expressions_hint', lang)}</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

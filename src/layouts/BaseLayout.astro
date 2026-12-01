@@ -1,0 +1,82 @@
+---
+import { t } from '../i18n/ui';
+import type { Lang } from '../data/types';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path?: string;
+}
+
+const { lang, title, description, path = '' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const siteName = t('siteName', lang);
+const fullTitle = title === siteName ? siteName : `${title} · ${siteName}`;
+const canonical = new URL(`${base}/${lang}${path}`, Astro.site);
+const otherLang: Lang = lang === 'ca' ? 'es' : 'ca';
+const alternate = new URL(`${base}/${otherLang}${path}`, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={lang === 'ca' ? 'val' : 'es'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={otherLang} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={new URL(`${base}/`, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={t('siteName', lang)} />
+    <meta property="og:locale" content={lang === 'ca' ? 'val_ES' : 'es_ES'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#faf6ee" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var lang = localStorage.getItem('dida-lang');
+          if (!lang) {
+            var nav = (navigator.language || '').toLowerCase();
+            lang = nav.indexOf('es') === 0 ? 'es' : 'ca';
+          }
+          document.documentElement.dataset.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col paper-texture">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:bg-olive focus:text-cream focus:px-4 focus:py-2 focus:rounded-lg"
+    >
+      {t('skip', lang)}
+    </a>
+    <Header lang={lang} path={path} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script is:inline define:vars={{ lang, base }}>
+      document.documentElement.dataset.lang = lang;
+      window.__DIDA__ = { lang: lang, base: base };
+    </script>
+  </body>
+</html>

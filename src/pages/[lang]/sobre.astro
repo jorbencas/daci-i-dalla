@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroIllustration from '../../components/HeroIllustration.astro';
+import Icon from '../../components/Icon.astro';
+import { t } from '../../i18n/ui';
+import { refranes } from '../../data/refranes';
+import { municipios } from '../../data/municipios';
+import { comarcas } from '../../data/comarcas';
+import { categories } from '../../data/categories';
+import type { Lang } from '../../data/types';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'ca' } }, { params: { lang: 'es' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const base = import.meta.env.BASE_URL;
+
+const blocks = [
+  { key: 'about_1', title: t('about_1_title', lang), body: t('about_1', lang) },
+  { key: 'about_2', title: t('about_2_title', lang), body: t('about_2', lang) },
+  { key: 'about_3', title: t('about_3_title', lang), body: t('about_3', lang) },
+  { key: 'about_4', title: t('about_4_title', lang), body: t('about_4', lang) },
+];
+
+const values = [t('value1', lang), t('value2', lang), t('value3', lang), t('value4', lang)];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('about_title', lang)}
+  description={t('about_1', lang)}
+  path="/sobre"
+>
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 pt-8 sm:pt-12">
+    <p class="text-terracotta font-semibold text-sm uppercase tracking-wide">{t('tagline', lang)}</p>
+    <h1 class="font-display text-3xl sm:text-5xl font-bold text-ink mt-2">{t('about_title', lang)}</h1>
+
+    <div class="mt-6 rounded-3xl overflow-hidden border border-warmgray/20 shadow-card">
+      <HeroIllustration class="w-full h-auto block" />
+    </div>
+
+    <div class="mt-10 grid sm:grid-cols-2 gap-6">
+      {
+        blocks.map((b) => (
+          <article class="bg-cream border border-warmgray/15 rounded-2xl p-5 sm:p-6 shadow-card">
+            <h2 class="font-display text-lg font-bold text-ink">{b.title}</h2>
+            <p class="text-warmgray mt-2.5 leading-relaxed text-sm sm:text-base">{b.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-gradient-to-br from-olive to-olive-dark text-cream p-6 sm:p-8">
+      <h2 class="font-display text-xl sm:text-2xl font-bold">{t('values_title', lang)}</h2>
+      <ul class="mt-4 grid sm:grid-cols-2 gap-3">
+        {
+          values.map((v) => (
+            <li class="flex items-start gap-2.5 text-sm sm:text-base text-cream/95">
+              <span class="text-sun-light mt-0.5 shrink-0">
+                <Icon name="star" size={16} />
+              </span>
+              {v}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <dl class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="bg-cream border border-warmgray/15 rounded-xl p-4 text-center">
+        <dt class="text-3xl font-display font-bold text-terracotta">{refranes.length}</dt>
+        <dd class="text-xs text-warmgray mt-1">{t('count_refranes', lang)}</dd>
+      </div>
+      <div class="bg-cream border border-warmgray/15 rounded-xl p-4 text-center">
+        <dt class="text-3xl font-display font-bold text-terracotta">{municipios.length}</dt>
+        <dd class="text-xs text-warmgray mt-1">{t('count_municipios', lang)}</dd>
+      </div>
+      <div class="bg-cream border border-warmgray/15 rounded-xl p-4 text-center">
+        <dt class="text-3xl font-display font-bold text-terracotta">{comarcas.length}</dt>
+        <dd class="text-xs text-warmgray mt-1">{t('count_comarcas', lang)}</dd>
+      </div>
+      <div class="bg-cream border border-warmgray/15 rounded-xl p-4 text-center">
+        <dt class="text-3xl font-display font-bold text-terracotta">{categories.length}</dt>
+        <dd class="text-xs text-warmgray mt-1">{t('count_categories', lang)}</dd>
+      </div>
+    </dl>
+
+    <div class="mt-10 mb-8 flex flex-wrap gap-3">
+      <a
+        href={`${base}/${lang}/participa`}
+        class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-cream font-semibold px-6 py-3 rounded-full"
+      >
+        {t('cta_button', lang)}
+        <Icon name="arrow" size={16} />
+      </a>
+      <a
+        href={`${base}/${lang}/mapa`}
+        class="inline-flex items-center gap-2 border border-warmgray/25 bg-cream hover:bg-cream-dark text-ink font-semibold px-6 py-3 rounded-full"
+      >
+        <Icon name="map" size={16} />
+        {t('hero_cta_map', lang)}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

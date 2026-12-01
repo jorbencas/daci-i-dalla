@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Administració · D'ACÍ I D'ALLÀ</title>
+    <link rel="icon" type="image/svg+xml" href="/daci-i-dalla/favicon.svg" />
+    <style>
+      body { font-family: system-ui, sans-serif; background: #faf6ee; color: #2e2a24; margin: 0; padding: 2rem; }
+      .box { max-width: 560px; margin: 10vh auto; background: #fff; border: 1px solid #e5ddd0; border-radius: 16px; padding: 2rem; }
+      h1 { font-family: Georgia, serif; margin: 0 0 .5rem; }
+      p { color: #6b6357; line-height: 1.6; }
+      a.button { display: inline-block; margin-top: 1rem; background: #5c6b3c; color: #faf6ee; text-decoration: none; font-weight: 600; padding: .75rem 1.5rem; border-radius: 999px; }
+      a.button:hover { background: #44512c; }
+      code { background: #f1e9da; padding: .15rem .4rem; border-radius: 6px; font-size: .9em; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1>Administració</h1>
+      <p>
+        Panell d'edició de continguts de <strong>D'ACÍ I D'ALLÀ</strong>.
+        Les dades viuen al repositori (<code>src/data/</code>), per la qual cosa
+        qualsevol canvi es pot fer per GitHub amb control de versions.
+      </p>
+      <p>
+        Per activar l'editor visual (Decap CMS) cal habilitar el <em>GitHub backend</em>
+        a <code>public/admin/config.yml</code> amb el nom del repositori i obrir
+        <code>/admin/</code> després del desplegament.
+      </p>
+      <a class="button" href="https://github.com/" target="_blank" rel="noopener">Obrir GitHub →</a>
+      <p style="margin-top:1.5rem;font-size:.85rem">
+        En aquesta fase 1 els continguts es gestionen amb Git (fitxers tipats).
+        La revisió d'aportacions ciutadanes arribarà amb el CMS/panel complet (fase 2).
+      </p>
+    </div>
+  </body>
+</html>

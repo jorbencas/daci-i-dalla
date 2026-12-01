@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MapaCV from '../../components/MapaCV.astro';
+import Icon from '../../components/Icon.astro';
+import { t } from '../../i18n/ui';
+import { municipios } from '../../data/municipios';
+import { comarcas } from '../../data/comarcas';
+import { categories } from '../../data/categories';
+import { refranes } from '../../data/refranes';
+import type { Lang } from '../../data/types';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'ca' } }, { params: { lang: 'es' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const base = import.meta.env.BASE_URL;
+
+const provinceNames: Record<string, { ca: string; es: string }> = {
+  castello: { ca: 'Castelló', es: 'Castellón' },
+  valencia: { ca: 'València', es: 'Valencia' },
+  alacant: { ca: 'Alacant', es: 'Alicante' },
+};
+
+const provinces = (['castello', 'valencia', 'alacant'] as const).map((p) => {
+  const munis = municipios.filter((m) => m.province === p);
+  const coms = comarcas.filter((c) => c.province === p);
+  const count = refranes.filter((r) => r.municipis.some((s) => munis.find((m) => m.slug === s))).length;
+  return { slug: p, name: provinceNames[p][lang], municipios: munis, comarcas: coms, count };
+});
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('menu_map', lang)}
+  description={t('map_desc', lang)}
+  path="/mapa"
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 sm:pt-12">
+    <p class="text-terracotta font-semibold text-sm uppercase tracking-wide">{t('siteName', lang)}</p>
+    <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink mt-2">{t('map_title', lang)}</h1>
+    <p class="text-warmgray mt-3 max-w-2xl">{t('map_desc', lang)}</p>
+
+    <div class="mt-7">
+      <MapaCV lang={lang} height="h-[480px] sm:h-[600px]" />
+    </div>
+
+    <!-- Quick locality finder -->
+    <div class="mt-10">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-ink mb-4">{t('provinces', lang)}</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        {
+          provinces.map((p) => (
+            <div class="bg-cream border border-warmgray/15 rounded-2xl p-5 shadow-card">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-ink">{p.name}</h3>
+                <span
+                  class:list={[
+                    'text-xs font-bold px-2.5 py-1 rounded-full',
+                    p.slug === 'castello' && 'bg-olive/15 text-olive-dark',
+                    p.slug === 'valencia' && 'bg-terracotta/15 text-terracotta-dark',
+                    p.slug === 'alacant' && 'bg-mediterranean/15 text-mediterranean-dark',
+                  ]}
+                >
+                  {p.count} {t('count_refranes', lang)}
+                </span>
+              </div>
+              <p class="text-xs text-warmgray mt-1">
+                {p.comarcas.length} {t('count_comarcas', lang)} · {p.municipios.length} {t('count_municipios', lang)}
+              </p>
+              <ul class="mt-3 flex flex-wrap gap-1.5">
+                {p.municipios.slice(0, 8).map((m) => (
+                  <li>
+                    <a
+                      href={`${base}/${lang}/municipios/${m.slug}`}
+                      class="text-xs px-2.5 py-1 rounded-full bg-cream-dark hover:bg-terracotta hover:text-cream text-warmgray transition-colors"
+                    >
+                      {m.name}
+                    </a>
+                  </li>
+                ))}
+                {p.municipios.length > 8 && (
+                  <li class="text-xs text-warmgray-light px-2 py-1">+{p.municipios.length - 8}</li>
+                )}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Categories filter shortcuts -->
+    <div class="mt-12 mb-4">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-ink mb-4">{t('categories_title', lang)}</h2>
+      <div class="flex flex-wrap gap-2">
+        {
+          categories.map((c) => (
+            <a
+              href={`${base}/${lang}/categorias/${c.slug}`}
+              class="inline-flex items-center gap-1.5 text-sm px-3.5 py-2 rounded-full border border-warmgray/20 bg-cream hover:border-olive hover:text-olive-dark text-warmgray transition-colors"
+            >
+              <Icon name={c.icon} size={15} />
+              {c.name[lang]}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { t } from '../i18n/ui';
+import type { Lang } from '../data/types';
+
+const lang: Lang = 'ca';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout lang={lang} title="404" description="Pàgina no trobada" path="/404">
+  <section class="mx-auto max-w-xl px-4 py-20 text-center">
+    <p class="font-display text-7xl font-bold text-terracotta">404</p>
+    <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-4">{t('empty_title', lang)}</h1>
+    <p class="text-warmgray mt-3">{t('empty_desc', lang)}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href={`${base}/${lang}/`}
+        class="inline-flex items-center gap-2 bg-olive hover:bg-olive-dark text-cream font-semibold px-5 py-3 rounded-full text-sm"
+      >
+        {t('menu_home', lang)}
+      </a>
+      <a
+        href={`${base}/${lang}/mapa`}
+        class="inline-flex items-center gap-2 border border-warmgray/25 bg-cream hover:bg-cream-dark text-ink font-semibold px-5 py-3 rounded-full text-sm"
+      >
+        <Icon name="map" size={16} />
+        {t('menu_map', lang)}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

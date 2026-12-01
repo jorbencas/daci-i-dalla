@@ -1,0 +1,25 @@
+{
+  "name": "daci-i-dalla",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "D'ACÍ I D'ALLÀ — La veu dels nostres pobles. Atlas digital de refranes y expresiones populares de la Comunidad Valenciana.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "seed": "node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.7.0",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/leaflet": "^1.9.16",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}

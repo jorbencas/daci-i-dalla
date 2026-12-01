@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProverbCard from '../../../components/ProverbCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { t } from '../../../i18n/ui';
+import { municipios, getMunicipio } from '../../../data/municipios';
+import { getComarca } from '../../../data/comarcas';
+import { refranesByMunicipio, refranes } from '../../../data/refranes';
+import { getCategory, categories } from '../../../data/categories';
+import type { Lang } from '../../../data/types';
+
+export function getStaticPaths() {
+  const paths: { params: { lang: Lang; slug: string } }[] = [];
+  for (const lang of ['ca', 'es'] as Lang[]) {
+    for (const m of municipios) paths.push({ params: { lang, slug: m.slug } });
+  }
+  return paths;
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const muni = getMunicipio(slug);
+if (!muni) return Astro.redirect('/404');
+const base = import.meta.env.BASE_URL;
+const com = getComarca(muni.comarca);
+const list = refranesByMunicipio(slug);
+const provinceName =
+  muni.province === 'castello' ? (lang === 'ca' ? 'Castelló' : 'Castellón') : muni.province === 'valencia' ? 'València' : lang === 'ca' ? 'Alacant' : 'Alicante';
+
+const usedCats = categories.filter((c) => list.some((r) => r.category === c.slug));
+
+const mapLink = `https://www.openstreetmap.org/?mlat=${muni.lat}&mlon=${muni.lng}#map=14/${muni.lat}/${muni.lng}`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${muni.name} · ${t('municipality', lang)}`}
+  description={`${muni.description[lang]} ${list.length} ${t('expressions_plural', lang)}.`}
+  path={`/municipios/${slug}`}
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 sm:pt-12">
+    <nav class="flex flex-wrap items-center gap-2 text-sm text-warmgray" aria-label="breadcrumb">
+      <a href={`${base}/${lang}/mapa`} class="hover:text-terracotta">{t('menu_map', lang)}</a>
+      <span aria-hidden="true">/</span>
+      {
+        com && (
+          <>
+            <a href={`${base}/${lang}/comarcas/${com.slug}`} class="hover:text-terracotta">
+              {com.name}
+            </a>
+            <span aria-hidden="true">/</span>
+          </>
+        )
+      }
+      <span class="text-ink">{muni.name}</span>
+    </nav>
+
+    <div class="mt-5 grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2">
+        <p class="text-terracotta text-sm font-semibold">{provinceName}{com ? ` · ${com.name}` : ''}</p>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-ink mt-1">{muni.name}</h1>
+        {
+          muni.traditional && (
+            <p class="text-warmgray italic mt-1">
+              {lang === 'ca' ? 'Denominació tradicional' : 'Denominación tradicional'}: {muni.traditional}
+            </p>
+          )
+        }
+        <p class="text-warmgray mt-4 max-w-2xl leading-relaxed">{muni.description[lang]}</p>
+
+        <div class="mt-5 flex flex-wrap gap-3 text-sm">
+          <a
+            href={mapLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 font-semibold text-mediterranean hover:text-mediterranean-dark border border-mediterranean/30 px-4 py-2 rounded-full hover:bg-mediterranean/8"
+          >
+            <Icon name="map" size={15} />
+            {t('location', lang)}
+          </a>
+          <span
+            class="inline-flex items-center gap-1.5 font-semibold text-warmgray border border-warmgray/25 px-4 py-2 rounded-full bg-cream"
+          >
+            <Icon name="quote" size={15} class="text-terracotta" />
+            {list.length} {list.length === 1 ? t('expressions', lang) : t('expressions_plural', lang)}
+          </span>
+        </div>
+      </div>
+
+      <!-- mini "photo" illustration card -->
+      <div class="rounded-2xl overflow-hidden border border-warmgray/15 shadow-card bg-gradient-to-br from-cream-dark via-cream to-olive/10 relative min-h-[180px]">
+        <svg viewBox="0 0 400 260" class="w-full h-full absolute inset-0" role="img" aria-label={muni.name}>
+          <rect width="400" height="260" fill="#f1e9da" />
+          <path d="M0 180 Q80 140 160 175 T320 165 T400 180 V260 H0 Z" fill="#c9c48f" />
+          <path d="M0 210 Q100 185 200 210 T400 205 V260 H0 Z" fill="#9aa564" />
+          <g fill="#f1e9da" stroke="#c45c26" stroke-width="2">
+            <rect x="130" y="140" width="50" height="42" />
+            <rect x="190" y="150" width="40" height="32" />
+            <rect x="90" y="155" width="36" height="27" />
+          </g>
+          <g fill="#c45c26">
+            <path d="M126 142 L155 118 L184 142 Z" />
+            <path d="M186 152 L210 132 L234 152 Z" />
+            <path d="M86 157 L108 138 L130 157 Z" />
+          </g>
+          <rect x="245" y="110" width="22" height="72" fill="#f1e9da" stroke="#c45c26" stroke-width="2" />
+          <path d="M241 112 L256 90 L271 112 Z" fill="#5c6b3c" />
+          <circle cx="320" cy="70" r="28" fill="#e8b84b" opacity="0.85" />
+          <text x="200" y="248" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="20" fill="#2e2a24" opacity="0.35">{muni.name}</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Categories present -->
+    {
+      usedCats.length > 0 && (
+        <div class="mt-8">
+          <div class="flex flex-wrap gap-2">
+            {usedCats.map((c) => (
+              <a
+                href={`${base}/${lang}/categorias/${c.slug}`}
+                class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-olive/12 text-olive-dark hover:bg-olive/20"
+              >
+                <Icon name={c.icon} size={13} />
+                {c.name[lang]}
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <div class="mt-10">
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-ink mb-4">{t('expressions_here', lang)}</h2>
+      {
+        list.length > 0 ? (
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {list.map((r) => (
+              <ProverbCard refran={r} lang={lang} showOrigin={false} />
+            ))}
+          </div>
+        ) : (
+          <div class="text-center py-12 bg-cream border border-warmgray/15 rounded-2xl">
+            <p class="text-warmgray">{t('no_expressions', lang)}</p>
+            <a
+              href={`${base}/${lang}/participa`}
+              class="mt-4 inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-cream font-semibold px-5 py-2.5 rounded-full text-sm"
+            >
+              {t('cta_button', lang)}
+              <Icon name="arrow" size={14} />
+            </a>
+          </div>
+        )
+      }
+    </div>
+
+    <!-- related municipalities in same comarca -->
+    {
+      com && (
+        <div class="mt-12 mb-6">
+          <h2 class="font-display text-lg font-bold text-ink mb-3">{t('municipalities', lang)} · {com.name}</h2>
+          <div class="flex flex-wrap gap-2">
+            {municipios
+              .filter((m) => m.comarca === com.slug && m.slug !== muni.slug)
+              .map((m) => (
+                <a
+                  href={`${base}/${lang}/municipios/${m.slug}`}
+                  class="text-sm px-3.5 py-2 rounded-full bg-cream border border-warmgray/20 hover:border-terracotta hover:text-terracotta text-warmgray transition-colors"
+                >
+                  {m.name}
+                </a>
+              ))}
+          </div>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import { t } from '../i18n/ui';
+import type { Lang } from '../data/types';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-warmgray/15 bg-cream-dark/70">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12">
+    <div class="grid gap-10 md:grid-cols-3">
+      <div>
+        <p class="font-display font-bold text-lg text-ink">{t('siteName', lang)}</p>
+        <p class="text-sm text-terracotta font-medium mt-0.5 italic">{t('tagline', lang)}</p>
+        <p class="text-sm text-warmgray mt-3 leading-relaxed max-w-xs">{t('footer_about', lang)}</p>
+      </div>
+
+      <div>
+        <p class="font-semibold text-sm text-ink mb-3">{t('footer_explore', lang)}</p>
+        <ul class="space-y-2 text-sm">
+          <li><a class="text-warmgray hover:text-terracotta transition-colors" href={`${base}/${lang}/mapa`}>{t('menu_map', lang)}</a></li>
+          <li><a class="text-warmgray hover:text-terracotta transition-colors" href={`${base}/${lang}/refranes`}>{t('menu_refranes', lang)}</a></li>
+          <li><a class="text-warmgray hover:text-terracotta transition-colors" href={`${base}/${lang}/comarcas`}>{t('menu_comarcas', lang)}</a></li>
+          <li><a class="text-warmgray hover:text-terracotta transition-colors" href={`${base}/${lang}/refranes#cerca`}>{t('search_label', lang)}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-semibold text-sm text-ink mb-3">{t('footer_project', lang)}</p>
+        <ul class="space-y-2 text-sm">
+          <li><a class="text-warmgray hover:text-terracotta transition-colors" href={`${base}/${lang}/participa`}>{t('menu_participa', lang)}</a></li>
+          <li><a class="text-warmgray hover:text-terracotta transition-colors" href={`${base}/${lang}/sobre`}>{t('menu_about', lang)}</a></li>
+          <li><a class="text-warmgray hover:text-terracotta transition-colors" href={`${base}/admin/`}>{t('admin', lang)}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-warmgray/15 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-warmgray">
+      <p>© {year} {t('siteName', lang)} · {t('footer_rights', lang)}</p>
+      <p>
+        <a href={`${base}/sitemap-index.xml`} class="hover:text-terracotta">sitemap</a>
+        ·
+        <a href={`${base}/admin/`} class="hover:text-terracotta">{t('admin', lang)}</a>
+      </p>
+    </div>
+  </div>
+</footer>

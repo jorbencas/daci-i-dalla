@@ -1,0 +1,48 @@
+# Decap CMS (Netlify CMS) — GitHub backend
+# Activa l'editor visual a /admin/ un cop desplegat i amb el repo configurat.
+backend:
+  name: github
+  repo: jorbencas/daci-i-dalla # canvia si el repo té un altre nom
+  branch: master
+  base_url: https://jorbencas.github.io
+
+site_url: https://jorbencas.github.io/daci-i-dalla/
+display_url: https://jorbencas.github.io/daci-i-dalla/
+
+media_folder: public/images
+public_folder: /daci-i-dalla/images
+
+collections:
+  - name: refranes
+    label: Refranys
+    label_singular: Refran
+    folder: content/refranes
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Slug, name: slug, widget: string }
+      - { label: Text original (valencià), name: text, widget: string }
+      - { label: Traducció (castellà), name: translation, widget: string }
+      - { label: Significat (CA), name: meaning_ca, widget: text }
+      - { label: Significat (ES), name: meaning_es, widget: text }
+      - { label: Categoria, name: category, widget: select, options:
+          - { label: Natura i meteorologia, value: naturaleza-meteorologia }
+          - { label: Agricultura i camp, value: agricultura }
+          - { label: Gastronomia, value: gastronomia }
+          - { label: Família i relacions, value: familia }
+          - { label: Humor i ocurrències, value: humor }
+          - { label: Saviesa i consells, value: sabiduria }
+          - { label: Sentiments, value: sentimientos }
+          - { label: Vida quotidiana, value: vida-cotidiana }
+          - { label: Animals, value: animales }
+          - { label: Tradicions i costums, value: tradiciones }
+          - { label: Treball i oficis, value: trabajo }
+          - { label: Temps i calendari, value: tiempo } }
+      - { label: Municipis (slugs, llista), name: municipis, widget: list, field: { label: Slug, name: slug, widget: string } }
+      - { label: Font, name: source, widget: string, default: Tradició oral }
+      - { label: Any de recopilació, name: collected, widget: string }
+      - { label: Destacat, name: featured, widget: boolean, required: false, default: false }
+      - { label: Explicació cultural (CA), name: cultural_ca, widget: text, required: false }
+      - { label: Explicació cultural (ES), name: cultural_es, widget: text, required: false }

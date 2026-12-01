@@ -1,0 +1,33 @@
+---
+// Redirect root to preferred language (ca default, es if browser prefers)
+---
+
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <title>D'ACÍ I D'ALLÀ — La veu dels nostres pobles</title>
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/daci-i-dalla/favicon.svg" />
+    <script is:inline>
+      (function () {
+        var base = '/daci-i-dalla';
+        var lang = 'ca';
+        try {
+          lang = localStorage.getItem('dida-lang') || lang;
+          if (!localStorage.getItem('dida-lang')) {
+            var nav = (navigator.language || '').toLowerCase();
+            if (nav.indexOf('es') === 0) lang = 'es';
+          }
+        } catch (e) {}
+        location.replace(base + '/' + lang + '/');
+      })();
+    </script>
+  </head>
+  <body>
+    <p>
+      <a href="/daci-i-dalla/ca/">D'ACÍ I D'ALLÀ</a>
+    </p>
+  </body>
+</html>

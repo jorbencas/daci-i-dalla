@@ -1,0 +1,181 @@
+---
+// Panoramic editorial illustration of the Valencian territory
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 1280 560"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  role="img"
+  aria-label="Il·lustració panoràmica de la Comunitat Valenciana: pobles, horta, muntanya i mar"
+  preserveAspectRatio="xMidYMid slice"
+>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7ecd8" />
+      <stop offset="55%" stop-color="#f3e2c8" />
+      <stop offset="100%" stop-color="#eed7b8" />
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7fb3c9" />
+      <stop offset="100%" stop-color="#4f93b3" />
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8b97a" />
+      <stop offset="100%" stop-color="#9aa564" />
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a9a62" />
+      <stop offset="100%" stop-color="#6b7d4a" />
+    </linearGradient>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1280" height="560" fill="url(#sky)" />
+
+  <!-- sun -->
+  <circle cx="1020" cy="120" r="54" fill="#e8b84b" opacity="0.9" />
+  <circle cx="1020" cy="120" r="78" fill="#e8b84b" opacity="0.18" />
+
+  <!-- soft clouds -->
+  <g fill="#faf6ee" opacity="0.75">
+    <ellipse cx="220" cy="110" rx="70" ry="22" />
+    <ellipse cx="270" cy="102" rx="48" ry="18" />
+    <ellipse cx="175" cy="104" rx="40" ry="16" />
+    <ellipse cx="700" cy="80" rx="60" ry="18" />
+    <ellipse cx="745" cy="74" rx="40" ry="14" />
+  </g>
+
+  <!-- distant mountains -->
+  <path d="M0 300 L120 210 L210 270 L320 175 L430 265 L520 220 L620 290 L700 240 L800 300 L900 250 L1000 310 L1100 260 L1200 310 L1280 280 L1280 360 L0 360 Z"
+    fill="#a8b384" opacity="0.55" />
+  <path d="M0 330 L90 270 L180 320 L280 250 L380 320 L470 285 L560 340 L660 300 L760 345 L860 305 L980 350 L1100 315 L1200 355 L1280 330 L1280 400 L0 400 Z"
+    fill="url(#hill)" opacity="0.75" />
+
+  <!-- mid hills with village silhouette left -->
+  <path d="M0 380 C80 350 150 355 220 375 C280 392 340 370 400 385 C470 402 530 380 600 392 C680 406 740 385 820 398 C900 412 970 392 1050 405 C1130 418 1210 400 1280 410 L1280 560 L0 560 Z"
+    fill="#c9c48f" />
+
+  <!-- orange groves / orchard rows -->
+  <g opacity="0.9">
+    <g fill="#5c6b3c">
+      <!-- row of orange trees -->
+      <circle cx="60" cy="445" r="16" /><circle cx="110" cy="450" r="14" /><circle cx="160" cy="446" r="16" />
+      <circle cx="210" cy="452" r="13" /><circle cx="260" cy="448" r="15" /><circle cx="310" cy="453" r="13" />
+      <circle cx="900" cy="455" r="14" /><circle cx="950" cy="450" r="16" /><circle cx="1000" cy="456" r="13" />
+      <circle cx="1050" cy="451" r="15" /><circle cx="1100" cy="457" r="13" /><circle cx="1150" cy="452" r="15" />
+    </g>
+    <g fill="#c45c26" opacity="0.85">
+      <circle cx="54" cy="440" r="3" /><circle cx="66" cy="448" r="3" /><circle cx="106" cy="445" r="3" />
+      <circle cx="155" cy="441" r="3" /><circle cx="166" cy="450" r="3" /><circle cx="206" cy="447" r="3" />
+      <circle cx="946" cy="445" r="3" /><circle cx="957" cy="453" r="3" /><circle cx="996" cy="451" r="3" />
+      <circle cx="1046" cy="446" r="3" /><circle cx="1146" cy="447" r="3" />
+    </g>
+  </g>
+
+  <!-- terracotta fields strip -->
+  <path d="M0 470 C150 455 300 480 450 465 C600 450 750 478 900 462 C1050 448 1180 472 1280 460 L1280 520 L0 520 Z"
+    fill="#d9a06b" opacity="0.55" />
+
+  <!-- main village (center-left) -->
+  <g>
+    <!-- houses -->
+    <g fill="#f1e9da" stroke="#c45c26" stroke-width="2">
+      <rect x="470" y="360" width="52" height="44" rx="2" />
+      <rect x="530" y="372" width="44" height="32" rx="2" />
+      <rect x="430" y="378" width="40" height="26" rx="2" />
+      <rect x="580" y="366" width="48" height="38" rx="2" />
+    </g>
+    <!-- roofs -->
+    <g fill="#c45c26">
+      <path d="M466 362 L496 338 L526 362 Z" />
+      <path d="M526 374 L552 354 L578 374 Z" />
+      <path d="M426 380 L450 362 L474 380 Z" />
+      <path d="M576 368 L604 346 L632 368 Z" />
+    </g>
+    <!-- bell tower -->
+    <rect x="640" y="318" width="26" height="86" fill="#f1e9da" stroke="#c45c26" stroke-width="2" />
+    <path d="M636 320 L653 296 L670 320 Z" fill="#5c6b3c" />
+    <rect x="648" y="334" width="10" height="14" rx="5" fill="#2e6f8e" />
+    <circle cx="653" cy="312" r="3" fill="#e8b84b" />
+    <!-- windows -->
+    <g fill="#2e6f8e" opacity="0.8">
+      <rect x="482" y="374" width="10" height="12" />
+      <rect x="542" y="382" width="9" height="10" />
+      <rect x="596" y="378" width="10" height="12" />
+      <rect x="442" y="386" width="8" height="10" />
+    </g>
+  </g>
+
+  <!-- second village right (coastal) -->
+  <g>
+    <g fill="#faf6ee" stroke="#2e6f8e" stroke-width="1.5">
+      <rect x="860" y="388" width="36" height="28" rx="2" />
+      <rect x="900" y="394" width="30" height="22" rx="2" />
+      <rect x="834" y="398" width="28" height="18" rx="2" />
+    </g>
+    <g fill="#c45c26">
+      <path d="M857 390 L878 374 L899 390 Z" />
+      <path d="M897 396 L915 382 L933 396 Z" />
+      <path d="M831 400 L848 386 L865 400 Z" />
+    </g>
+    <rect x="936" y="370" width="16" height="46" fill="#faf6ee" stroke="#2e6f8e" stroke-width="1.5" />
+    <path d="M933 372 L944 356 L955 372 Z" fill="#5c6b3c" />
+  </g>
+
+  <!-- small village far left on hill -->
+  <g opacity="0.9">
+    <rect x="150" y="340" width="30" height="22" fill="#f1e9da" stroke="#a04a1c" stroke-width="1.5" />
+    <path d="M147 342 L165 326 L183 342 Z" fill="#c45c26" />
+    <rect x="185" y="346" width="24" height="16" fill="#f1e9da" stroke="#a04a1c" stroke-width="1.5" />
+    <path d="M182 348 L197 334 L212 348 Z" fill="#c45c26" />
+  </g>
+
+  <!-- paths connecting villages -->
+  <path d="M180 365 C280 400 380 410 470 405" fill="none" stroke="#d9b98a" stroke-width="3" stroke-dasharray="8 6" opacity="0.8" />
+  <path d="M630 405 C720 420 790 415 860 410" fill="none" stroke="#d9b98a" stroke-width="3" stroke-dasharray="8 6" opacity="0.8" />
+
+  <!-- sea (bottom right) -->
+  <path d="M980 470 C1060 460 1140 478 1280 465 L1280 560 L940 560 C950 520 960 490 980 470 Z"
+    fill="url(#sea)" />
+  <g stroke="#faf6ee" stroke-width="2" fill="none" opacity="0.55">
+    <path d="M1020 500 q14 -6 28 0" />
+    <path d="M1070 520 q14 -6 28 0" />
+    <path d="M1140 495 q14 -6 28 0" />
+    <path d="M1180 530 q14 -6 28 0" />
+  </g>
+  <!-- boat -->
+  <g transform="translate(1090 505)">
+    <path d="M0 0 L40 0 L32 12 L8 12 Z" fill="#2e2a24" />
+    <rect x="18" y="-26" width="3" height="26" fill="#2e2a24" />
+    <path d="M21 -26 L38 -6 L21 -6 Z" fill="#faf6ee" stroke="#c45c26" stroke-width="1" />
+  </g>
+
+  <!-- cypress & palm accents -->
+  <g fill="#44512c">
+    <ellipse cx="410" cy="400" rx="7" ry="26" />
+    <ellipse cx="424" cy="404" rx="6" ry="20" />
+    <ellipse cx="700" cy="420" rx="6" ry="22" />
+  </g>
+  <!-- palm near coast -->
+  <g transform="translate(960 445)">
+    <path d="M0 0 Q2 -20 0 -36" stroke="#6b4a2f" stroke-width="4" fill="none" />
+    <g fill="#5c6b3c">
+      <ellipse cx="-12" cy="-38" rx="14" ry="5" transform="rotate(-25 -12 -38)" />
+      <ellipse cx="12" cy="-38" rx="14" ry="5" transform="rotate(25 12 -38)" />
+      <ellipse cx="0" cy="-44" rx="6" ry="12" />
+      <ellipse cx="-8" cy="-30" rx="12" ry="4" transform="rotate(15 -8 -30)" />
+      <ellipse cx="8" cy="-30" rx="12" ry="4" transform="rotate(-15 8 -30)" />
+    </g>
+  </g>
+
+  <!-- foreground grasses -->
+  <g stroke="#5c6b3c" stroke-width="2" fill="none" opacity="0.7">
+    <path d="M40 540 q4 -18 0 -28" /><path d="M52 542 q6 -16 2 -26" /><path d="M64 540 q-4 -18 0 -28" />
+    <path d="M760 545 q4 -16 0 -26" /><path d="M772 547 q6 -14 2 -24" />
+  </g>
+</svg>

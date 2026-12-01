@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProverbCard from '../../../components/ProverbCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { t } from '../../../i18n/ui';
+import { refranes, getRefran } from '../../../data/refranes';
+import { getCategory, categories } from '../../../data/categories';
+import { getMunicipio } from '../../../data/municipios';
+import { getComarca } from '../../../data/comarcas';
+import type { Lang } from '../../../data/types';
+
+export function getStaticPaths() {
+  const paths: { params: { lang: Lang; slug: string } }[] = [];
+  for (const lang of ['ca', 'es'] as Lang[]) {
+    for (const r of refranes) paths.push({ params: { lang, slug: r.slug } });
+  }
+  return paths;
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const refran = getRefran(slug);
+if (!refran) return Astro.redirect('/404');
+
+const base = import.meta.env.BASE_URL;
+const cat = getCategory(refran.category);
+const related = refranes
+  .filter((r) => r.slug !== refran.slug && (r.category === refran.category || r.municipis.some((m) => refran.municipis.includes(m))))
+  .slice(0, 3);
+
+const originItems = refran.municipis
+  .map((s) => getMunicipio(s))
+  .filter(Boolean)
+  .map((m) => ({ m, com: m!.comarca ? getComarca(m!.comarca) : undefined }));
+
+const title = refran.text.length > 60 ? refran.text.slice(0, 60) + '…' : refran.text;
+---
+
+<BaseLayout lang={lang} title={title} description={refran.meaning[lang]} path={`/refranes/${refran.slug}`}>
+  <article class="mx-auto max-w-3xl px-4 sm:px-6 pt-8 sm:pt-12">
+    <nav class="flex flex-wrap items-center gap-2 text-sm text-warmgray" aria-label="breadcrumb">
+      <a href={`${base}/${lang}/refranes`} class="hover:text-terracotta">{t('back_to_list', lang)}</a>
+      <span aria-hidden="true">/</span>
+      {
+        cat && (
+          <a href={`${base}/${lang}/categorias/${cat.slug}`} class="hover:text-terracotta">
+            {cat.name[lang]}
+          </a>
+        )
+      }
+    </nav>
+
+    <header class="mt-5">
+      {
+        cat && (
+          <a
+            href={`${base}/${lang}/categorias/${cat.slug}`}
+            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-olive/12 text-olive-dark"
+          >
+            <Icon name={cat.icon} size={14} />
+            {cat.name[lang]}
+          </a>
+        )
+      }
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ink leading-[1.12] mt-4">
+        «{refran.text}»
+      </h1>
+      <p class="text-lg text-warmgray italic mt-3">{refran.translation}</p>
+    </header>
+
+    <!-- Share -->
+    <div class="mt-5 flex items-center gap-3">
+      <button
+        type="button"
+        data-share
+        class="inline-flex items-center gap-2 text-sm font-semibold text-mediterranean hover:text-mediterranean-dark border border-mediterranean/30 px-4 py-2 rounded-full hover:bg-mediterranean/8 transition-colors"
+      >
+        <Icon name="arrow" size={14} />
+        {t('share', lang)}
+      </button>
+      <span data-share-msg class="text-sm text-olive hidden">{t('copied', lang)}</span>
+    </div>
+
+    <!-- Meaning -->
+    <section class="mt-8 bg-cream border border-warmgray/15 rounded-2xl p-5 sm:p-7 shadow-card">
+      <h2 class="text-xs font-bold uppercase tracking-widest text-terracotta">{t('meaning', lang)}</h2>
+      <p class="mt-2 text-ink leading-relaxed text-base sm:text-lg">{refran.meaning[lang]}</p>
+
+      {
+        refran.example && (
+          <>
+            <h2 class="text-xs font-bold uppercase tracking-widest text-terracotta mt-6">{t('example', lang)}</h2>
+            <p class="mt-2 text-warmgray leading-relaxed italic">«{refran.example[lang]}»</p>
+          </>
+        )
+      }
+
+      {
+        refran.cultural && (
+          <>
+            <h2 class="text-xs font-bold uppercase tracking-widest text-terracotta mt-6">
+              {t('cultural', lang)}
+            </h2>
+            <p class="mt-2 text-warmgray leading-relaxed">{refran.cultural[lang]}</p>
+          </>
+        )
+      }
+    </section>
+
+    <!-- Origin -->
+    <section class="mt-5 grid sm:grid-cols-2 gap-4">
+      <div class="bg-cream border border-warmgray/15 rounded-2xl p-5 shadow-card">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-terracotta">{t('origin', lang)}</h2>
+        <ul class="mt-3 space-y-2.5">
+          {
+            originItems.map(({ m, com }) => (
+              <li class="flex items-start gap-2">
+                <span class="text-terracotta mt-0.5">
+                  <Icon name="pin" size={15} />
+                </span>
+                <div>
+                  <a href={`${base}/${lang}/municipios/${m!.slug}`} class="font-semibold text-ink hover:text-terracotta">
+                    {m!.name}
+                  </a>
+                  <p class="text-xs text-warmgray">
+                    {com?.name} · {m!.province === 'castello' ? (lang === 'ca' ? 'Castelló' : 'Castellón') : m!.province === 'valencia' ? 'València' : lang === 'ca' ? 'Alacant' : 'Alicante'}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+          {originItems.length === 0 && <li class="text-sm text-warmgray">{t('origin', lang)}: —</li>}
+        </ul>
+      </div>
+
+      <div class="bg-cream border border-warmgray/15 rounded-2xl p-5 shadow-card">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-terracotta">{t('source', lang)}</h2>
+        <p class="mt-3 text-sm text-warmgray">{refran.source}</p>
+        <p class="text-xs text-warmgray-light mt-2">
+          {t('collected', lang)}: {refran.collected}
+        </p>
+        {
+          cat && (
+            <a
+              href={`${base}/${lang}/categorias/${cat.slug}`}
+              class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-olive-dark hover:text-terracotta"
+            >
+              <Icon name={cat.icon} size={15} />
+              {cat.name[lang]}
+            </a>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- Related -->
+    {
+      related.length > 0 && (
+        <section class="mt-10">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ink mb-4">
+            {t('same_category', lang)}
+          </h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {related.map((r) => (
+              <ProverbCard refran={r} lang={lang} compact />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <div class="mt-10 mb-6">
+      <a
+        href={`${base}/${lang}/refranes`}
+        class="inline-flex items-center gap-2 text-sm font-semibold text-warmgray hover:text-terracotta"
+      >
+        <Icon name="arrow" size={14} class="rotate-180" />
+        {t('back_to_list', lang)}
+      </a>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  const btn = document.querySelector('[data-share]');
+  const msg = document.querySelector('[data-share-msg]');
+  btn?.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: document.title, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        msg?.classList.remove('hidden');
+        setTimeout(() => msg?.classList.add('hidden'), 2000);
+      }
+    } catch {
+      /* user cancelled */
+    }
+  });
+</script>
