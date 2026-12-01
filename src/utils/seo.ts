@@ -88,7 +88,7 @@ export function buildJsonLd(opts: {
       isPartOf: { '@id': websiteId },
       author: { '@id': personId },
       creator: { '@id': personId },
-      primaryImageOfPage: `${siteBase}/favicon.svg`,
+      primaryImageOfPage: `${siteBase}/og-image.png`,
       datePublished: '2026-12-01',
       dateModified: new Date().toISOString().slice(0, 10),
       breadcrumb: isHome ? undefined : { '@id': `${canonical}#breadcrumb` },

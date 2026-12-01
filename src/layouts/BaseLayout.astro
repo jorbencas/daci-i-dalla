@@ -56,15 +56,21 @@ const jsonLd = buildJsonLd({
     <meta property="og:site_name" content={t('siteName', lang)} />
     <meta property="og:locale" content={lang === 'ca' ? 'val_ES' : 'es_ES'} />
     <meta property="og:locale:alternate" content={lang === 'ca' ? 'es_ES' : 'val_ES'} />
-    <meta property="og:image" content={new URL(`${base}/favicon.svg`, Astro.site)} />
+    <meta property="og:image" content={new URL(`${base}/og-image.png`, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="D'ACÍ I D'ALLÀ — La veu dels nostres pobles" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(`${base}/favicon.svg`, Astro.site)} />
+    <meta name="twitter:image" content={new URL(`${base}/og-image.png`, Astro.site)} />
+    <meta name="twitter:image:alt" content="D'ACÍ I D'ALLÀ — La veu dels nostres pobles" />
     <meta name="theme-color" content="#faf6ee" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}/apple-touch-icon.png`} />
+    <link rel="mask-icon" href={`${base}/favicon.svg`} color="#5c6b3c" />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
