@@ -1,6 +1,7 @@
 ---
 import { BASE } from '../utils/base';
 import { t } from '../i18n/ui';
+import { AUTHOR } from '../utils/seo';
 import type { Lang } from '../data/types';
 
 interface Props {
@@ -19,6 +20,7 @@ const year = new Date().getFullYear();
         <p class="font-display font-bold text-lg text-ink">{t('siteName', lang)}</p>
         <p class="text-sm text-terracotta font-medium mt-0.5 italic">{t('tagline', lang)}</p>
         <p class="text-sm text-warmgray mt-3 leading-relaxed max-w-xs">{t('footer_about', lang)}</p>
+        <p class="text-xs text-warmgray-light mt-3 italic max-w-xs">{t('footer_passion', lang)}</p>
       </div>
 
       <div>
@@ -41,13 +43,51 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-10 pt-6 border-t border-warmgray/15 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-warmgray">
-      <p>© {year} {t('siteName', lang)} · {t('footer_rights', lang)}</p>
-      <p>
-        <a href={`${base}/sitemap-index.xml`} class="hover:text-terracotta">sitemap</a>
-        ·
-        <a href={`${base}/admin/`} class="hover:text-terracotta">{t('admin', lang)}</a>
-      </p>
+    <!-- Crédito: fet amb amor -->
+    <div class="mt-10 pt-6 border-t border-warmgray/15">
+      <div class="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-warmgray">
+        <p class="flex items-center gap-1.5">
+          <span>{t('footer_credit', lang)}</span>
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="#c45c26"
+            class="shrink-0"
+            aria-hidden="true"><path
+              d="M19 14c1.5-1.5 3-3.4 3-5.5A5.5 5.5 0 0 0 12 5a5.5 5.5 0 0 0-10 3.5C2 10.6 3.5 12.5 5 14l7 7Z"
+            ></path></svg>
+          <a
+            href={AUTHOR.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-ink hover:text-terracotta transition-colors"
+          >
+            {AUTHOR.name}
+          </a>
+        </p>
+        <p class="sm:text-right">
+          <a href={`${base}/sitemap-index.xml`} class="hover:text-terracotta">sitemap</a>
+          ·
+          <a href={`${base}/admin/`} class="hover:text-terracotta">{t('admin', lang)}</a>
+        </p>
+      </div>
+
+      <div class="mt-3 flex flex-col sm:flex-row gap-1.5 sm:items-center sm:justify-between text-[11px] text-warmgray-light">
+        <p>
+          © {year} {t('siteName', lang)} · {t('footer_made', lang)}
+          <a
+            href={AUTHOR.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-warmgray hover:text-terracotta"
+          >
+            {AUTHOR.name}
+          </a>
+          <span aria-hidden="true"> · </span>{t('footer_rights', lang)}
+        </p>
+        <p>{t('footer_stack', lang)}</p>
+      </div>
     </div>
   </div>
 </footer>
