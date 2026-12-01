@@ -1,4 +1,5 @@
 ---
+import { BASE } from '../../../utils/base';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ProverbCard from '../../../components/ProverbCard.astro';
 import Icon from '../../../components/Icon.astro';
@@ -21,7 +22,7 @@ const { lang, slug } = Astro.params as { lang: Lang; slug: string };
 const refran = getRefran(slug);
 if (!refran) return Astro.redirect('/404');
 
-const base = import.meta.env.BASE_URL;
+const base = BASE;
 const cat = getCategory(refran.category);
 const related = refranes
   .filter((r) => r.slug !== refran.slug && (r.category === refran.category || r.municipis.some((m) => refran.municipis.includes(m))))

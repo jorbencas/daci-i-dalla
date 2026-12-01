@@ -26,7 +26,8 @@ Plataforma digital de **refranys, dites, frases fetes i expressions populars** d
 | Estils | Tailwind CSS 4 |
 | Mapes | Leaflet + OpenStreetMap |
 | Llenguatge | TypeScript |
-| Desplegament | GitHub Pages (Actions) |
+| Desplegament | GitHub Pages (Actions) + Docker/nginx |
+| Contenidors | Docker multi-stage (node:22-alpine → nginx:1.27-alpine) |
 
 ## Desenvolupament local
 
@@ -36,6 +37,36 @@ npm run dev        # http://localhost:4321
 npm run build      # genera dist/
 npm run preview    # previsualitza el build
 ```
+
+## Docker
+
+Build i execució amb Compose (recomanat):
+
+```bash
+docker compose up -d --build
+# Web: http://localhost:8080
+```
+
+Variables (`.env` o entorn):
+
+| Variable | Per defecte | Descripció |
+|---|---|---|
+| `PORT` | `8080` | Port del host |
+| `SITE_URL` | `http://localhost:8080` | URL pública (sitemap/canonical) |
+
+Sense Compose:
+
+```bash
+docker build -t daci-i-dalla:latest .
+docker run -d --name daci-i-dalla -p 8080:80 daci-i-dalla:latest
+```
+
+Build args del Dockerfile:
+
+- `BASE_PATH=/` → el sitio se sirve en la raíz (Docker). En GitHub Pages se usa `/daci-i-dalla` (valor por defecto de `astro.config.ts`).
+- `SITE_URL` → origen para metadatos.
+
+El contenedor incluye healthcheck, gzip, caché de assets `/_astro/` y 404 real.
 
 ## Estructura
 
@@ -61,13 +92,24 @@ Les dades viuen a `src/data/*.ts` amb tipats. Per afegir un refran:
 
 ## Desplegament
 
+### GitHub Pages (automàtic)
+
 El workflow `.github/workflows/deploy.yml` publica a **GitHub Pages**:
 
-1. Crea el repo a GitHub (ja fet: `jorbencas/daci-i-dalla`)
+1. Repo: `jorbencas/daci-i-dalla`
 2. Settings → Pages → Source: **GitHub Actions**
 3. Cada push a `master` builda i desplega
 
 URL: `https://jorbencas.github.io/daci-i-dalla/`
+
+### Docker (manual / servidor propi)
+
+```bash
+docker compose up -d --build
+# o publicar la imatge:
+docker tag daci-i-dalla:latest ghcr.io/jorbencas/daci-i-dalla:latest
+docker push ghcr.io/jorbencas/daci-i-dalla:latest
+```
 
 ## Fases previstes
 

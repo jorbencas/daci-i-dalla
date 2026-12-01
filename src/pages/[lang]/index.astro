@@ -1,4 +1,5 @@
 ---
+import { BASE } from '../../utils/base';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroIllustration from '../../components/HeroIllustration.astro';
 import MapaCV from '../../components/MapaCV.astro';
@@ -16,7 +17,7 @@ export function getStaticPaths() {
 }
 
 const { lang } = Astro.params as { lang: Lang };
-const base = import.meta.env.BASE_URL;
+const base = BASE;
 const proverbOfDay = refranDelDia();
 const featured = featuredRefranes().slice(0, 6);
 const latest = [...refranes].slice(-4).reverse();
