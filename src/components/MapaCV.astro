@@ -99,11 +99,9 @@ const mapData = {
       attributionControl: true,
     }).setView([39.5, -0.6], 8);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19,
-      subdomains: 'abcd',
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       className: 'map-tiles',
     }).addTo(map);
 
@@ -116,10 +114,10 @@ const mapData = {
         const st = provinceStyles[slug] || provinceStyles.valencia;
         return {
           color: st.color,
-          weight: 1.6,
-          opacity: 0.9,
+          weight: 1.5,
+          opacity: 0.85,
           fillColor: st.fill,
-          fillOpacity: 0.18,
+          fillOpacity: 0.12,
         };
       },
       onEachFeature: (_feature, layer) => {
@@ -216,7 +214,7 @@ const mapData = {
 
 <style is:global>
   .map-tiles {
-    filter: saturate(0.88) brightness(1.02) sepia(0.06);
+    filter: saturate(0.72) brightness(1.05) sepia(0.12);
   }
   .map-themed .leaflet-control-attribution {
     font-size: 10px;
